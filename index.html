@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Queue System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f6fb;
+      margin: 0;
+      padding: 0;
+      color: #222;
+    }
+    header {
+      background-color: #2867a8;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    .container {
+      width: 85%;
+      max-width: 700px;
+      margin: 30px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px #00000015;
+    }
+    h2 {
+      color: #2867a8;
+      margin-top: 0;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      margin-bottom: 6px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #bbb;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 18px;
+      padding: 10px 16px;
+      background-color: #2867a8;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #194d83;
+    }
+    .result {
+      margin-top: 18px;
+      padding: 12px;
+      background: #eaf3fc;
+      border-left: 4px solid #2867a8;
+      display: none;
+    }
+    .queue {
+      margin-top: 25px;
+      border-collapse: collapse;
+      width: 100%;
+    }
+    .queue th, .queue td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+    .queue th {
+      background-color: #eaf3fc;
+    }
+    footer {
+      text-align: center;
+      color: #777;
+      font-size: 13px;
+      margin: 25px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Hospital Queue Management</h1>
+    <p>Check your token and waiting status</p>
+  </header>
+
+  <div class="container">
+    <h2>Get Your Token</h2>
+
+    <label for="name">Patient Name</label>
+    <input type="text" id="name" placeholder="Enter your name">
+
+    <label for="department">Select Department</label>
+    <select id="department">
+      <option>General Checkup</option>
+      <option>Child Care</option>
+      <option>Orthopedics</option>
+      <option>Diagnostics</option>
+    </select>
+
+    <button onclick="generateToken()">Generate Token</button>
+
+    <div class="result" id="result"></div>
+
+    <h2 style="margin-top:30px;">Queue Status</h2>
+    <p id="queueInfo">No patients have registered yet.</p>
+
+    <table class="queue">
+      <thead>
+        <tr>
+          <th>Token</th>
+          <th>Patient Name</th>
+          <th>Department</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="queueList"></tbody>
+    </table>
+  </div>
+
+  <footer>Hospital Queue Management System - Student Project</footer>
+
+  <script>
+    let tokenNumber = 1;
+
+    function generateToken() {
+      let name = document.getElementById("name").value.trim();
+      let department = document.getElementById("department").value;
+
+      if (name === "") {
+        alert("Please enter patient name.");
+        return;
+      }
+
+      let token = "A" + tokenNumber;
+      let status = "Waiting";
+
+      let table = document.getElementById("queueList");
+      let row = table.insertRow();
+
+      row.insertCell(0).innerText = token;
+      row.insertCell(1).innerText = name;
+      row.insertCell(2).innerText = department;
+      row.insertCell(3).innerText = status;
+
+      document.getElementById("result").style.display = "block";
+      document.getElementById("result").innerHTML =
+        "<b>Your token number is: " + token + "</b><br>" +
+        "Please wait for your turn.";
+
+      tokenNumber++;
+      document.getElementById("name").value = "";
+
+      document.getElementById("queueInfo").innerText =
+        "Total patients in queue: " + (tokenNumber - 1);
+    }
+  </script>
+
+</body>
+</html>
